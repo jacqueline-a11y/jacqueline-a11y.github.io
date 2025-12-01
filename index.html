@@ -1,7 +1,9 @@
 <!doctype html>
 <html>
 	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Treasure Hunt - Password</title>
+		<link href="https://fonts.googleapis.com/css2?family=Barriecito&display=swap" rel="stylesheet">
 		<style type="text/css">
 			* {
 				padding: 0;
@@ -34,29 +36,63 @@
 				margin-bottom: 1rem;
 			}
 			input {
-				display: block;
 				width: 250px;
     			height: 2rem;
-				border: 0;
+				border: 1px solid #FFA07A;
 				border-radius: 6px;
+				padding: 0.5em 0.875em;
+				font-size: 1rem;
+				font-family: Helvetica, Arial, sans-serif;
+			}
+			input:focus {
+				box-shadow: 0 0 0 0 transparent, 0 0 0 3px #FFA07A;
 			}
 			button {
     			display: block;
    				margin: 1rem auto 0;
     			font-size: 1.125rem;
-    			padding: 0.5rem 1rem;
+    			padding: 0.5rem 2rem;
     			border-radius: 100px;
     			border: 0;
+			}
+			.font {
+				font-family: "Barriecito", system-ui;
+				font-weight: 400;
+				font-style: normal;
 			}
 		</style>
 	</head>
 	<body>
 		<div class="wrapper">
-			<h1>Enter the count...</h1>
-			<form>
-				<input type="text">
-				<button type="submit">Submit</button>
+			<h1 class="font">Enter the count...</h1>
+			<form id="count_form" action="/">
+				<input type="text" name="count" id="count">
+				<button class="font" type="submit" onclick="submitCountForm()">Submit</button>
 			</form>
 		</div>
+		<script>
+			function submitCountForm() {
+				event.preventDefault(); 
+				const form = document.getElementById('count_form');
+				const count = document.getElementById('count').value;
+				
+				if ('' === count) {
+					alert( 'What happened? You didn\'t enter anything.' );
+				    return;
+				}
+
+				if (count !== '353') {
+					alert( 'No dice. Try again.' );
+					return;
+				} else {
+					var confirmation = confirm( "Congratulations, you nailed it!! You're next clue is: watermelon slots" );
+					if (confirmation) {
+    					document.form.reset();
+  					} else {
+						return;
+					}
+				}
+			}
+		</script>
 	</body>
 </html>
