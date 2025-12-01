@@ -40,7 +40,7 @@
 				width: 250px;
     			height: 3rem;
 				border: 1px solid #FFA07A;
-				border-radius: 6px;
+				border-radius: 3px;
 				padding: 0.5em 0.875em;
 				outline: none;
 				font-size: 1rem;
@@ -57,9 +57,11 @@
     			border-radius: 100px;
     			border: 0;
 				cursor: pointer;
+				background-color: #FFA07A;
+				transition: background-color 0.25s ease-in;
 			}
 			button:hover {
-				
+				background-color: #48291D;
 			}
 			.font {
 				font-family: "Barriecito", system-ui;
@@ -70,7 +72,7 @@
 	</head>
 	<body>
 		<div class="wrapper">
-			<h1 class="font">Enter the correct count...</h1>
+			<h1 class="font">What's the count?</h1>
 			<form id="count_form" action="/">
 				<input type="text" name="count" id="count">
 				<button class="font" type="submit" onclick="submitCountForm()">Submit</button>
