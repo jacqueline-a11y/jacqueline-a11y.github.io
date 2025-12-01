@@ -32,9 +32,14 @@
 			}
 			h1 {
 				color: #FFF;
-				font-size: clamp(1.743rem, 1.743rem + ((1vw - 0.2rem) * 2.285), 3rem);
+				font-size: 4rem;
 				text-shadow: 2px 2px black;
 				margin-bottom: 2rem;
+			}
+			@media (max-width: 768px) {
+				h1 {
+					font-size: 2.5rem;
+				}
 			}
 			input {
 				width: 250px;
@@ -52,12 +57,13 @@
 			button {
     			display: block;
    				margin: 1rem auto 0;
-    			font-size: 1.25rem;
+    			font-size: 1.5rem;
     			padding: 0.5rem 2rem;
     			border-radius: 100px;
 				width: 250px;
     			border: 0;
 				cursor: pointer;
+				color: #000;
 				background-color: #FFA07A;
 				transition: background-color 0.25s ease-in;
 			}
